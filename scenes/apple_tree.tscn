@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://dlnbuhuattl6j"]
+
+[ext_resource type="Script" path="res://scripts/AppleTree.gd" id="1_wb0xj"]
+[ext_resource type="Texture2D" uid="uid://b5ktyhmhi8idc" path="res://art/nature.png" id="2_db0fp"]
+[ext_resource type="Resource" uid="uid://dk0mqkdr48vy3" path="res://inventory/items/apple.tres" id="2_ox5uv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cjkj6"]
+size = Vector2(8, 4.33333)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_marit"]
+atlas = ExtResource("2_db0fp")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxekn"]
+atlas = ExtResource("2_db0fp")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gwipk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_marit")
+}],
+"loop": true,
+"name": &"apples",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxekn")
+}],
+"loop": true,
+"name": &"no_apples",
+"speed": 0.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y5xhj"]
+radius = 12.6667
+
+[node name="AppleTree" type="Node2D"]
+script = ExtResource("1_wb0xj")
+item = ExtResource("2_ox5uv")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-3, 17.5)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_cjkj6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, 0)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gwipk")
+animation = &"apples"
+
+[node name="PickableArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickableArea"]
+position = Vector2(-2, 0)
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_y5xhj")
+
+[node name="Growth" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[connection signal="body_entered" from="PickableArea" to="." method="_on_pickable_area_body_entered"]
+[connection signal="body_exited" from="PickableArea" to="." method="_on_pickable_area_body_exited"]
+[connection signal="timeout" from="Growth" to="." method="_on_growth_timeout"]

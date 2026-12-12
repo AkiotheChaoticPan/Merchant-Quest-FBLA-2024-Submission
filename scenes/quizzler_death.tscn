@@ -1,0 +1,194 @@
+[gd_scene load_steps=24 format=3 uid="uid://j62nm6t2nooy"]
+
+[ext_resource type="Theme" uid="uid://dfvtqyqmhbp3i" path="res://ui_specific/default.tres" id="1_n8vjx"]
+[ext_resource type="Texture2D" uid="uid://b210si6rn3lc2" path="res://art/quizzler_death.png" id="2_ju8uy"]
+[ext_resource type="Script" path="res://scripts/quizzler_death.gd" id="2_oj1of"]
+[ext_resource type="Script" path="res://scripts/QuizDeath.gd" id="3_4cre4"]
+[ext_resource type="Texture2D" uid="uid://cdlbeqxnoh8ew" path="res://inventory/inventorybg.png" id="4_bqr11"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3m1y"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(0, 0, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trxhd"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(512, 0, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2an4f"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(1024, 0, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4g40o"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(1536, 0, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4uvky"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(2048, 0, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4hnw"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(0, 256, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhpxp"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(512, 256, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4tcy"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(1024, 256, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp0kn"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(1536, 256, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mnnj"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(2048, 256, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3su4"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(512, 512, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb7fx"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(1024, 512, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xy8dc"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(1536, 512, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t8vw"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(2048, 512, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fg5a"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(0, 768, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8wkj"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(512, 768, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_515sv"]
+atlas = ExtResource("2_ju8uy")
+region = Rect2(1024, 768, 512, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_43uy4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3m1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trxhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2an4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4g40o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4uvky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4hnw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhpxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4tcy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wp0kn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mnnj")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3su4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb7fx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xy8dc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t8vw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fg5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8wkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_515sv")
+}],
+"loop": true,
+"name": &"give",
+"speed": 5.0
+}]
+
+[node name="QuizzlerDeath" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_n8vjx")
+script = ExtResource("2_oj1of")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(577, 350)
+scale = Vector2(2.23047, 2.55469)
+sprite_frames = SubResource("SpriteFrames_43uy4")
+
+[node name="QuizDeath" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 1148.0
+offset_bottom = 233.0
+script = ExtResource("3_4cre4")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="QuizDeath"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 2.0
+offset_right = 1158.0
+offset_bottom = 153.0
+texture = ExtResource("4_bqr11")
+patch_margin_left = 10
+patch_margin_top = 5
+patch_margin_right = 10
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="QuizDeath/NinePatchRect"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 20.0
+offset_right = 1118.0
+offset_bottom = 145.0
+theme = ExtResource("1_n8vjx")
+theme_override_font_sizes/font_size = 54
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 1152.0
+offset_bottom = 684.0
+color = Color(0.027451, 0.0588235, 0.113725, 1)
+
+[connection signal="dialogue_finished" from="QuizDeath" to="." method="_on_quiz_death_dialogue_finished"]

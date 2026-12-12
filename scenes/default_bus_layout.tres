@@ -1,0 +1,26 @@
+[gd_resource type="AudioBusLayout" load_steps=3 format=3 uid="uid://c2tajy1a0r67i"]
+
+[sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_185db"]
+resource_name = "Distortion"
+
+[sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_biw3i"]
+resource_name = "Distortion"
+
+[resource]
+bus/0/volume_db = 0.16725
+bus/1/name = &"Music"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = -0.130497
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("AudioEffectDistortion_185db")
+bus/1/effect/0/enabled = false
+bus/2/name = &"SFX"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = -0.030508
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectDistortion_biw3i")
+bus/2/effect/0/enabled = false

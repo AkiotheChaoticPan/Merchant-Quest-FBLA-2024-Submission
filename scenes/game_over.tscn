@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://b7b1kw010kjl5"]
+
+[ext_resource type="Script" path="res://scripts/game_over.gd" id="1_mb6fq"]
+[ext_resource type="Theme" uid="uid://dfvtqyqmhbp3i" path="res://ui_specific/default.tres" id="1_p11st"]
+[ext_resource type="Texture2D" uid="uid://cjwlmdm4rkwhr" path="res://art/Player sprites.png" id="2_2u6t0"]
+[ext_resource type="AudioStream" uid="uid://kulp5xky5lu8" path="res://music/Dead.mp3" id="3_k0lk0"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mb6fq")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1149.0
+offset_bottom = 646.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 358.0
+offset_top = 27.0
+offset_right = 801.0
+offset_bottom = 203.0
+theme = ExtResource("1_p11st")
+theme_override_font_sizes/font_size = 90
+text = " You Died.
+Game Over"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(552, 328)
+scale = Vector2(7.14063, 6.73438)
+texture = ExtResource("2_2u6t0")
+hframes = 7
+vframes = 7
+frame = 42
+
+[node name="Respawn" type="Button" parent="."]
+offset_left = 461.0
+offset_top = 453.0
+offset_right = 652.0
+offset_bottom = 508.0
+theme = ExtResource("1_p11st")
+text = "Respawn"
+
+[node name="Quit" type="Button" parent="."]
+offset_left = 465.0
+offset_top = 536.0
+offset_right = 656.0
+offset_bottom = 591.0
+theme = ExtResource("1_p11st")
+text = "Quit"
+
+[node name="Dead" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_k0lk0")
+autoplay = true
+
+[connection signal="pressed" from="Respawn" to="." method="_on_respawn_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

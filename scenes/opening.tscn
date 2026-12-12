@@ -1,0 +1,94 @@
+[gd_scene load_steps=10 format=3 uid="uid://vxsy1p0hu2pe"]
+
+[ext_resource type="Theme" uid="uid://dfvtqyqmhbp3i" path="res://ui_specific/default.tres" id="1_7lb6e"]
+[ext_resource type="Script" path="res://scripts/opening.gd" id="1_yuup4"]
+[ext_resource type="Texture2D" uid="uid://hdfn3014x63q" path="res://art/New Piskel (2).png" id="2_44nb2"]
+[ext_resource type="Texture2D" uid="uid://cdlbeqxnoh8ew" path="res://inventory/inventorybg.png" id="3_wdxdk"]
+[ext_resource type="AudioStream" uid="uid://blfaaqvkw13ni" path="res://music/Cutscene.mp3" id="5_pwasa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skdtj"]
+atlas = ExtResource("2_44nb2")
+region = Rect2(0, 0, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_by6uu"]
+atlas = ExtResource("2_44nb2")
+region = Rect2(0, 256, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smx25"]
+atlas = ExtResource("2_44nb2")
+region = Rect2(0, 512, 512, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bjm7y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skdtj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_by6uu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smx25")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="opening" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 42.0
+offset_bottom = 44.0
+theme = ExtResource("1_7lb6e")
+script = ExtResource("1_yuup4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(5, 3)
+scale = Vector2(1.2168, 1.29688)
+sprite_frames = SubResource("SpriteFrames_bjm7y")
+frame_progress = 0.63246
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -70.0
+offset_top = -59.0
+offset_right = 248.0
+offset_bottom = 117.0
+texture = ExtResource("3_wdxdk")
+patch_margin_left = 10
+patch_margin_top = 5
+patch_margin_right = 10
+patch_margin_bottom = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.00314466
+anchor_right = 0.0880503
+anchor_bottom = 0.170455
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 282.0
+offset_bottom = 138.0
+theme = ExtResource("1_7lb6e")
+text = "appkr"
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="Cutscene" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-1, -3)
+stream = ExtResource("5_pwasa")
+autoplay = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -60.0
+offset_top = -83.0
+offset_right = 236.0
+offset_bottom = -57.0
+text = "Use 'E' to move on in dialogue."

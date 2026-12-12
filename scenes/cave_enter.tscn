@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://ubj3acy112o4"]
+
+[ext_resource type="Script" path="res://scripts/CaveEnter.gd" id="1_y30ar"]
+[ext_resource type="Texture2D" uid="uid://b3kow5f2uxdiw" path="res://art/cave enter.png" id="2_wyyju"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj7g8"]
+atlas = ExtResource("2_wyyju")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13c5f"]
+atlas = ExtResource("2_wyyju")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf2f0"]
+atlas = ExtResource("2_wyyju")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ylcq0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mj7g8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13c5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf2f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13c5f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smyiy"]
+size = Vector2(14, 8)
+
+[node name="CaveEnter" type="CharacterBody2D"]
+script = ExtResource("1_y30ar")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ylcq0")
+frame_progress = 0.156306
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+y_sort_enabled = true
+position = Vector2(2, 12)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_smyiy")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(-11, -11, -11, -8, -12, -8, -12, -3, -12, -3, -8, -3, -4, -3, -4, -4, -2, -4, -2, -2, 0, -2, 0, 0, 1, 0, 1, 3, 4, 3, 8, 3, 9, 4, 9, 8, 9, 9, 8, 9, 8, 10, 8, 10, 7, 10, 7, 11, 6, 11, 6, 10, 5, 9, 1, 9, 1, 10, 0, 11, -2, 10, -7, 10, -7, 6, -9, 6, -9, 5, -15, 5, -15, 6, -16, 6, -16, 12, -15, 12, -15, 13, -9, 13, -9, 15, -8, 15, -8, 16, 0, 16, 0, 15, 2, 15, 2, 16, 6, 16, 6, 15, 11, 15, 11, 14, 13, 14, 13, 13, 14, 13, 14, 12, 15, 12, 15, 9, 16, 9, 16, 0, 15, 0, 15, -2, 14, -2, 14, -4, 13, -4, 13, -5, 11, -5, 11, -6, 8, -6, 8, -7, 7, -7, 7, -8, 1, -8, 1, -7, -1, -7, -1, -6, -2, -6, -2, -9, -3, -9, -3, -11, -5, -11, -5, -12, -9, -12, -9, -11)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

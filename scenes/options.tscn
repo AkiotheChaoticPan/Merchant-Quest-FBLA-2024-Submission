@@ -1,0 +1,81 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsongt4qcvil6"]
+
+[ext_resource type="Theme" uid="uid://dfvtqyqmhbp3i" path="res://ui_specific/default.tres" id="1_7k0oh"]
+[ext_resource type="Script" path="res://scripts/Options.gd" id="2_pehq5"]
+[ext_resource type="AudioStream" uid="uid://d3h7joovdbgl8" path="res://music/MerchantQuest.mp3" id="3_sh0by"]
+
+[node name="Options" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7k0oh")
+script = ExtResource("2_pehq5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1145.0
+offset_bottom = 648.0
+color = Color(0.0980392, 0.278431, 0.486275, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 386.0
+offset_top = -1.0
+offset_right = 478.0
+offset_bottom = 25.0
+scale = Vector2(4, 4)
+text = "OPTIONS"
+
+[node name="SFX" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 218.0
+offset_right = 245.0
+offset_bottom = 258.0
+value = 50.0
+
+[node name="Label2" type="Label" parent="SFX"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 29.0
+offset_right = 167.0
+offset_bottom = 55.0
+text = "SFX  Volume"
+
+[node name="Music" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 288.0
+offset_right = 243.0
+offset_bottom = 328.0
+min_value = 50.0
+value = 50.0
+
+[node name="Label2" type="Label" parent="Music"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 29.0
+offset_right = 167.0
+offset_bottom = 55.0
+text = "Music Volume"
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 559.0
+offset_right = 197.0
+offset_bottom = 598.0
+text = "Back"
+
+[node name="MerchantQuest" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_sh0by")
+volume_db = 10.173
+autoplay = true
+bus = &"Music"
+
+[connection signal="value_changed" from="SFX" to="." method="_on_sfx_value_changed"]
+[connection signal="value_changed" from="Music" to="." method="_on_music_value_changed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

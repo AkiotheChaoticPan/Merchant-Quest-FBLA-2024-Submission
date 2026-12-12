@@ -1,0 +1,185 @@
+[gd_scene load_steps=16 format=3 uid="uid://xlbedrmqcwc5"]
+
+[ext_resource type="Theme" uid="uid://dfvtqyqmhbp3i" path="res://ui_specific/default.tres" id="1_o2c7a"]
+[ext_resource type="Script" path="res://scripts/menu.gd" id="2_rjbmk"]
+[ext_resource type="Texture2D" uid="uid://ccs5sqytrkwtk" path="res://ui_specific/title.png" id="3_4wrxa"]
+[ext_resource type="Script" path="res://scripts/Play.gd" id="3_fyunj"]
+[ext_resource type="AudioStream" uid="uid://d3h7joovdbgl8" path="res://music/MerchantQuest.mp3" id="5_0a3bp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ly3fq"]
+atlas = ExtResource("3_4wrxa")
+region = Rect2(0, 0, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jah2y"]
+atlas = ExtResource("3_4wrxa")
+region = Rect2(512, 0, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5en7t"]
+atlas = ExtResource("3_4wrxa")
+region = Rect2(0, 256, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6vb8"]
+atlas = ExtResource("3_4wrxa")
+region = Rect2(512, 256, 512, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufj6d"]
+atlas = ExtResource("3_4wrxa")
+region = Rect2(0, 512, 512, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i5wob"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ly3fq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jah2y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5en7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6vb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufj6d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_g15o2"]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../ColorRect:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k8pgx"]
+resource_name = "fade"
+loop_mode = 2
+
+[sub_resource type="Animation" id="Animation_ftr4w"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../ColorRect:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t4irh"]
+_data = {
+"RESET": SubResource("Animation_g15o2"),
+"fade": SubResource("Animation_k8pgx"),
+"fade_in": SubResource("Animation_ftr4w")
+}
+
+[node name="Menu" type="Control" node_paths=PackedStringArray("shortcut_context")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 3
+shortcut_context = NodePath(".")
+theme = ExtResource("1_o2c7a")
+script = ExtResource("2_rjbmk")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 5.0
+offset_right = 1146.0
+offset_bottom = 641.0
+theme = ExtResource("1_o2c7a")
+
+[node name="Title" type="AnimatedSprite2D" parent="Panel"]
+position = Vector2(573, 321.5)
+scale = Vector2(2.25, 2.51953)
+sprite_frames = SubResource("SpriteFrames_i5wob")
+frame_progress = 0.361503
+
+[node name="Play" type="Button" parent="Panel"]
+layout_mode = 2
+offset_left = 837.0
+offset_top = 280.0
+offset_right = 1026.0
+offset_bottom = 335.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_o2c7a")
+text = "Play"
+script = ExtResource("3_fyunj")
+
+[node name="Quit" type="Button" parent="Panel"]
+layout_mode = 2
+offset_left = 839.0
+offset_top = 348.0
+offset_right = 1029.0
+offset_bottom = 404.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_o2c7a")
+text = "Quit"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -1.0
+offset_top = -10.0
+offset_right = 1158.0
+offset_bottom = 655.0
+color = Color(0, 0, 0, 1)
+
+[node name="transition" type="AnimationPlayer" parent="ColorRect"]
+root_node = NodePath("../../Panel/Play")
+libraries = {
+"": SubResource("AnimationLibrary_t4irh")
+}
+
+[node name="MerchantQuest" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_0a3bp")
+volume_db = 1.202
+autoplay = true
+bus = &"Music"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 840.0
+offset_top = 416.0
+offset_right = 1038.0
+offset_bottom = 442.0
+text = "Press enter to Begin"
+
+[connection signal="pressed" from="Panel/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Panel/Quit" to="." method="_on_quit_pressed"]

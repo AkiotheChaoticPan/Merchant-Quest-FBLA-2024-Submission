@@ -1,0 +1,143 @@
+[gd_scene load_steps=17 format=3 uid="uid://cn57euixi04eh"]
+
+[ext_resource type="Script" path="res://scripts/Quizzler.gd" id="1_m5qsg"]
+[ext_resource type="Texture2D" uid="uid://s6i8k27xg6dt" path="res://art/boss quizzler.png" id="2_ud831"]
+[ext_resource type="PackedScene" uid="uid://c5mhhffw3wsuc" path="res://scenes/quiz.tscn" id="6_kofe4"]
+[ext_resource type="Texture2D" uid="uid://c6fqr7qndxcdb" path="res://ui_specific/under.png" id="6_yi5ev"]
+[ext_resource type="Texture2D" uid="uid://3rmug4dotp64" path="res://ui_specific/progress.png" id="7_1wjpb"]
+[ext_resource type="PackedScene" uid="uid://k03haeg1r1ni" path="res://dialogue/dialogue.tscn" id="7_x6r4y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymnoy"]
+atlas = ExtResource("2_ud831")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hjpa"]
+atlas = ExtResource("2_ud831")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpil6"]
+atlas = ExtResource("2_ud831")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x585d"]
+atlas = ExtResource("2_ud831")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2vvk"]
+atlas = ExtResource("2_ud831")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1ui1"]
+atlas = ExtResource("2_ud831")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8borx"]
+atlas = ExtResource("2_ud831")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ovtpd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymnoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6hjpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpil6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x585d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2vvk")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1ui1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8borx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_asqym"]
+size = Vector2(126, 156)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_go16s"]
+radius = 30.0
+height = 148.0
+
+[node name="Quizzler" type="CharacterBody2D" groups=["Boss"]]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_m5qsg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2, -2)
+scale = Vector2(5, 5.714)
+sprite_frames = SubResource("SpriteFrames_ovtpd")
+animation = &"idle"
+frame_progress = 0.241808
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 2)
+shape = SubResource("RectangleShape2D_asqym")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CapsuleShape2D_go16s")
+
+[node name="HealthBar" type="TextureProgressBar" parent="."]
+offset_left = -94.0
+offset_top = -140.0
+offset_right = -62.0
+offset_bottom = -108.0
+scale = Vector2(6, 6)
+max_value = 300.0
+texture_under = ExtResource("6_yi5ev")
+texture_progress = ExtResource("7_1wjpb")
+
+[node name="QuizzlerCamera" type="Camera2D" parent="."]
+position = Vector2(40, -50)
+zoom = Vector2(1.3, 1.3)
+limit_left = -1425
+limit_top = -979
+limit_right = 1365
+limit_bottom = 901
+
+[node name="Quiz" parent="QuizzlerCamera" instance=ExtResource("6_kofe4")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -46.0
+offset_top = 442.0
+offset_right = -46.0
+offset_bottom = 442.0
+grow_horizontal = 1
+grow_vertical = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Dialogue" parent="QuizzlerCamera" instance=ExtResource("7_x6r4y")]
+offset_left = -16.0
+offset_top = 470.0
+offset_right = 15.0
+offset_bottom = 470.0
+scale = Vector2(1.625, 1.625)
+metadata/_edit_use_anchors_ = true
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
+[connection signal="cor" from="QuizzlerCamera/Quiz" to="." method="_on_quiz_cor"]
+[connection signal="fin" from="QuizzlerCamera/Quiz" to="." method="_on_quiz_fin"]
+[connection signal="inc" from="QuizzlerCamera/Quiz" to="." method="_on_quiz_inc"]
+[connection signal="dialogue_finished" from="QuizzlerCamera/Dialogue" to="." method="_on_dialogue_dialogue_finished"]
