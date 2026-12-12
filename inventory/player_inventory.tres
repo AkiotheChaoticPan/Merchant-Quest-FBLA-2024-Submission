@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Inv" load_steps=5 format=3 uid="uid://66n7sul04n0m"]
+
+[ext_resource type="Script" path="res://inventory/inv_slot.gd" id="2_5ntsx"]
+[ext_resource type="Script" path="res://inventory/inventory.gd" id="2_t6dd2"]
+
+[sub_resource type="Resource" id="Resource_r8dbh"]
+script = ExtResource("2_5ntsx")
+amt = 0
+
+[sub_resource type="Resource" id="Resource_ixyk7"]
+script = ExtResource("2_5ntsx")
+amt = 0
+
+[resource]
+script = ExtResource("2_t6dd2")
+slots = Array[ExtResource("2_5ntsx")]([SubResource("Resource_r8dbh"), SubResource("Resource_ixyk7")])

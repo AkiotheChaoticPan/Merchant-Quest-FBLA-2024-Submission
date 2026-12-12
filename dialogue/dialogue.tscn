@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://k03haeg1r1ni"]
+
+[ext_resource type="Theme" uid="uid://dfvtqyqmhbp3i" path="res://ui_specific/default.tres" id="1_yb652"]
+[ext_resource type="Script" path="res://dialogue/dialogue.gd" id="2_f135s"]
+[ext_resource type="Texture2D" uid="uid://cdlbeqxnoh8ew" path="res://inventory/inventorybg.png" id="3_pcman"]
+
+[node name="Dialogue" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_yb652")
+script = ExtResource("2_f135s")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = -248.0
+offset_top = -211.0
+offset_right = 257.0
+offset_bottom = -2.0
+texture = ExtResource("3_pcman")
+patch_margin_left = 10
+patch_margin_top = 5
+patch_margin_right = 10
+patch_margin_bottom = 5
+
+[node name="Name" type="RichTextLabel" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 4.0
+offset_right = 283.0
+offset_bottom = 44.0
+scale = Vector2(1.5, 1.5)
+theme = ExtResource("1_yb652")
+text = "Name NAme"
+
+[node name="Text" type="RichTextLabel" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 52.0
+offset_right = 394.0
+offset_bottom = 165.0
+scale = Vector2(1.25, 1.25)
+text = "Yapping"
